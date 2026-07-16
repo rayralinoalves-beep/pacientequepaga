@@ -263,15 +263,43 @@
     list-style:none;
     cursor:pointer;
     display:grid;
-    grid-template-columns:56px 1fr 28px;
+    grid-template-columns:88px 40px 1fr 28px;
     align-items:center;
-    gap:20px;
-    padding:26px 4px;
+    gap:18px;
+    padding:22px 4px;
   }
   .module summary::-webkit-details-marker{display:none;}
+  .module-thumb{
+    position:relative;
+    width:88px;height:64px;
+    border-radius:5px;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .module-thumb .play{
+    position:absolute;top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:26px;height:26px;
+    background:rgba(255,253,251,0.92);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .2s ease;
+  }
+  .module-thumb .play::before{
+    content:"";
+    border-style:solid;
+    border-width:6px 0 6px 9px;
+    border-color:transparent transparent transparent var(--red);
+    margin-left:2px;
+  }
+  .module:hover .module-thumb .play{transform:translate(-50%,-50%) scale(1.12);}
+  .module-thumb.t1{background:linear-gradient(135deg,#84442E,#422213);}
+  .module-thumb.t2{background:linear-gradient(135deg,#925132,#84442E);}
+  .module-thumb.t3{background:linear-gradient(135deg,#990000,#84442E);}
+  .module-thumb.t4{background:linear-gradient(135deg,#422213,#925132);}
   .module-num{
     font-family:'Prata',serif;
-    font-size:30px;
+    font-size:26px;
     color:var(--red);
     opacity:0.85;
   }
@@ -358,27 +386,60 @@
   .bonus-card p{font-size:14.5px;opacity:0.85;}
   @media (max-width:720px){.bonus-grid{grid-template-columns:1fr;}}
 
-  .fit{background:var(--white);}
+  .fit{background:var(--ink);position:relative;overflow:hidden;}
+  .fit::before{
+    content:"";
+    position:absolute;
+    width:460px;height:460px;
+    background:var(--red);
+    opacity:0.16;
+    filter:blur(100px);
+    border-radius:50%;
+    top:-180px;right:-140px;
+    pointer-events:none;
+  }
+  .fit .section-title{color:var(--cream);}
   .fit-grid{
     display:grid;
     grid-template-columns:repeat(3,1fr);
     gap:22px;
+    position:relative;
   }
   .fit-card{
-    padding:30px 26px;
-    background:var(--wash);
-    border-radius:4px;
-    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    padding:32px 26px 28px;
+    background:rgba(225,213,202,0.06);
+    border:1px solid rgba(225,213,202,0.14);
+    border-radius:6px;
+    position:relative;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
   }
-  .fit-card:hover{transform:translateY(-6px);box-shadow:0 14px 26px rgba(66,34,19,0.12);background:var(--white);}
-  .fit-card h3{font-size:16.5px;margin-bottom:10px;}
-  .fit-card p{font-size:13.5px;opacity:0.8;margin:0;}
+  .fit-card:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 18px 34px rgba(0,0,0,0.35);
+    background:rgba(225,213,202,0.1);
+    border-color:var(--red);
+  }
+  .fit-num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;height:34px;
+    border-radius:50%;
+    background:var(--red);
+    color:var(--white);
+    font-family:'Prata',serif;
+    font-size:14px;
+    margin-bottom:18px;
+  }
+  .fit-card h3{font-size:16.5px;margin-bottom:10px;color:var(--cream);}
+  .fit-card p{font-size:13.5px;opacity:0.72;margin:0;color:var(--cream);}
   .fit-note{
     text-align:center;
     margin-top:36px;
     font-size:13.5px;
-    color:var(--rust);
-    opacity:0.85;
+    color:var(--cream);
+    opacity:0.6;
+    position:relative;
   }
   @media (max-width:760px){.fit-grid{grid-template-columns:1fr;}}
 
@@ -503,8 +564,7 @@
   <div class="wrap">
     <div class="eyebrow">Minicurso · Paciente que Paga</div>
     <h1>
-      O passo a passo pra transformar sua competência clínica em <span class="hl">uma oferta clara</span>,
-      <span class="hl">um perfil que gera confiança</span> e <span class="hl">uma venda sem insegurança</span>.
+      Transforme seguidores em <span class="hl">pacientes que pagam</span> o que você <span class="hl">vale</span>.
     </h1>
     <a href="#oferta" class="cta">Quero fazer parte</a>
     <span class="cta-note">Acesso por 1 ano · Conteúdo gravado, no seu ritmo</span>
@@ -557,7 +617,7 @@
 <section class="shift" data-reveal>
   <div class="wrap">
     <h2 class="section-title">O que muda quando você estrutura</h2>
-    <div class="shift-grid">
+    <div class="shift-grid" data-stagger>
       <div class="shift-col before">
         <h3>Hoje</h3>
         <ul>
@@ -587,6 +647,7 @@
 
     <details class="module" open>
       <summary>
+        <span class="module-thumb t1"><span class="play"></span></span>
         <span class="module-num">01</span>
         <h3>Como estruturar seu acompanhamento</h3>
         <span class="module-toggle">+</span>
@@ -603,6 +664,7 @@
 
     <details class="module">
       <summary>
+        <span class="module-thumb t2"><span class="play"></span></span>
         <span class="module-num">02</span>
         <h3>Perfil profissional que passa confiança</h3>
         <span class="module-toggle">+</span>
@@ -618,6 +680,7 @@
 
     <details class="module">
       <summary>
+        <span class="module-thumb t3"><span class="play"></span></span>
         <span class="module-num">03</span>
         <h3>Conteúdo que atrai quem paga mais</h3>
         <span class="module-toggle">+</span>
@@ -634,6 +697,7 @@
 
     <details class="module">
       <summary>
+        <span class="module-thumb t4"><span class="play"></span></span>
         <span class="module-num">04</span>
         <h3>Funil de vendas e quebra de objeções</h3>
         <span class="module-toggle">+</span>
@@ -657,7 +721,7 @@
 <section class="bonus" data-reveal>
   <div class="wrap">
     <h2 class="section-title">O que acompanha as aulas</h2>
-    <div class="bonus-grid">
+    <div class="bonus-grid" data-stagger>
       <div class="bonus-card">
         <span class="bonus-tag">Bônus 1</span>
         <h3>Script de quebra de objeção</h3>
@@ -677,26 +741,32 @@
     <h2 class="section-title">Pra quem é</h2>
     <div class="fit-grid" data-stagger>
       <div class="fit-card">
+        <span class="fit-num">01</span>
         <h3>Produz conteúdo, mas não vê retorno</h3>
         <p>Está cansada de aparecer com frequência e ainda ver a agenda longe do que gostaria.</p>
       </div>
       <div class="fit-card">
+        <span class="fit-num">02</span>
         <h3>Trava na hora de vender</h3>
         <p>Sente dificuldade em conduzir a conversa até o fechamento sem parecer insegura ou insistente.</p>
       </div>
       <div class="fit-card">
+        <span class="fit-num">03</span>
         <h3>Sente que falta estrutura</h3>
         <p>Já tentou de tudo — curso, mentoria, ajuste de conteúdo — e sabe que o que falta não é esforço.</p>
       </div>
       <div class="fit-card">
+        <span class="fit-num">04</span>
         <h3>Quer profissionalizar sua comunicação</h3>
         <p>Quer que quem chega até você já perceba o valor da sessão antes de perguntar o preço.</p>
       </div>
       <div class="fit-card">
+        <span class="fit-num">05</span>
         <h3>Já atende e já produz conteúdo</h3>
         <p>Não está começando do zero — só precisa organizar o que já existe em você.</p>
       </div>
       <div class="fit-card">
+        <span class="fit-num">06</span>
         <h3>Busca método, não fórmula mágica</h3>
         <p>Quer clareza sobre o que está travando o crescimento, não mais uma dose de motivação.</p>
       </div>
