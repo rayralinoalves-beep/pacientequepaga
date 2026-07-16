@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paciente que Paga — Minicurso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Prata&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#422213;
+    --rust:#84442E;
+    --terracotta:#925132;
+    --cream:#E1D5CA;
+    --red:#990000;
+    --white:#FFFDFB;
+    --wash:#F2E9DF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Poppins',sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Prata',serif;font-weight:400;color:var(--ink);}
+  .hl{color:var(--red);}
+  .hero .hl{color:#D65B4A;}
+  .script{font-family:'Mrs Saint Delafield',cursive;color:var(--red);font-weight:400;line-height:1;}
+  a{text-decoration:none;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 40px;position:relative;}
+
+  a:focus-visible, button:focus-visible{outline:3px solid var(--red);outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+
+  /* ---------- Sticky mini bar ---------- */
+  .stickybar{
+    position:fixed;top:0;left:0;right:0;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;
+    padding:12px 24px;
+    background:rgba(66,34,19,0.96);
+    backdrop-filter:blur(6px);
+    z-index:999;
+    transform:translateY(-110%);
+    transition:transform .35s ease;
+  }
+  .stickybar.show{transform:translateY(0);}
+  .stickybar span{color:var(--cream);font-size:13.5px;font-weight:500;}
+  .stickybar .cta{padding:10px 22px;font-size:13.5px;white-space:nowrap;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:120px 0 100px;
+    text-align:center;
+    background:var(--ink);
+    overflow:hidden;
+  }
+  .hero::before,.hero::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    filter:blur(70px);
+    opacity:0.35;
+    pointer-events:none;
+    animation:float 14s ease-in-out infinite;
+  }
+  .hero::before{
+    width:420px;height:420px;
+    background:var(--red);
+    top:-160px;left:-120px;
+  }
+  .hero::after{
+    width:360px;height:360px;
+    background:var(--terracotta);
+    bottom:-150px;right:-100px;
+    animation-delay:-7s;
+  }
+  @keyframes float{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(30px,-24px) scale(1.08);}
+  }
+  .eyebrow{
+    display:inline-block;
+    font-size:12.5px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--cream);
+    background:rgba(225,213,202,0.1);
+    border:1px solid rgba(225,213,202,0.25);
+    padding:8px 18px;
+    border-radius:30px;
+    font-weight:600;
+    margin-bottom:32px;
+    position:relative;
+  }
+  .hero h1{
+    color:var(--cream);
+    font-size:clamp(28px, 4.2vw, 44px);
+    line-height:1.32;
+    max-width:760px;
+    margin:0 auto 36px;
+    padding:0 8px;
+    position:relative;
+  }
+  .hero p.sub{
+    font-size:18px;
+    color:var(--cream);
+    opacity:0.8;
+    max-width:540px;
+    margin:0 auto 40px;
+    padding:0 12px;
+    font-weight:400;
+    position:relative;
+  }
+  .cta{
+    display:inline-block;
+    background:var(--red);
+    color:var(--white);
+    font-weight:600;
+    font-size:16px;
+    padding:18px 42px;
+    border-radius:2px;
+    letter-spacing:0.4px;
+    transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 6px 18px rgba(153,0,0,0.25);
+    position:relative;
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(153,0,0,0.32);}
+  .cta:active{transform:translateY(0);}
+  .cta-note{
+    display:block;
+    margin-top:14px;
+    font-size:13px;
+    color:var(--cream);
+    opacity:0.65;
+    position:relative;
+  }
+
+  .hero-badges{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:48px;
+    position:relative;
+  }
+  .hero-badge{
+    display:flex;align-items:center;gap:8px;
+    background:rgba(225,213,202,0.08);
+    border:1px solid rgba(225,213,202,0.2);
+    padding:10px 18px;
+    border-radius:30px;
+    color:var(--cream);
+    font-size:13px;
+    font-weight:500;
+  }
+  .hero-badge .dot{width:6px;height:6px;border-radius:50%;background:#D65B4A;}
+
+  section{padding:92px 0;}
+  .section-title{
+    font-size:clamp(24px,3.4vw,34px);
+    text-align:center;
+    max-width:680px;
+    margin:0 auto 48px;
+    line-height:1.35;
+    padding:0 8px;
+  }
+  .divider{
+    width:56px;height:2px;background:var(--terracotta);
+    margin:0 auto 28px;
+  }
+  .mid-cta{text-align:center;margin-top:56px;}
+
+  .pain{background:var(--rust);position:relative;overflow:hidden;}
+  .pain .pain-lead{color:var(--white);}
+  .pain-lead{
+    text-align:center;
+    max-width:600px;
+    margin:0 auto 52px;
+    font-size:18px;
+    padding:0 8px;
+  }
+  .thoughts{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .thought{
+    background:var(--white);
+    padding:22px 20px;
+    font-size:13.5px;
+    font-style:italic;
+    color:var(--ink);
+    position:relative;
+    border-radius:3px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .thought:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(0,0,0,0.18);}
+  .thought::before{
+    content:"\201C";
+    font-family:'Prata',serif;
+    font-size:17px;
+    color:var(--red);
+    font-style:normal;
+    margin-right:2px;
+  }
+  @media (max-width:720px){.thoughts{grid-template-columns:1fr;}}
+
+  .bridge{text-align:center;background:var(--white);padding:120px 0;}
+  .bridge h2{max-width:640px;margin:0 auto 32px;padding:0 8px;}
+  .bridge p{max-width:600px;margin:0 auto;font-size:16px;color:var(--ink);opacity:0.9;padding:0 8px;}
+  .bridge strong{color:var(--red);font-weight:600;}
+
+  /* ---------- Before / After ---------- */
+  .shift{background:var(--wash);}
+  .shift-grid{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    gap:28px;
+    align-items:center;
+  }
+  .shift-col{
+    background:var(--white);
+    padding:34px 30px;
+    border-radius:4px;
+  }
+  .shift-col.before{border-top:3px solid var(--rust);}
+  .shift-col.after{border-top:3px solid var(--red);}
+  .shift-col h3{font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;color:var(--terracotta);}
+  .shift-col ul{list-style:none;font-size:14.5px;}
+  .shift-col li{position:relative;padding-left:20px;margin-bottom:14px;opacity:0.88;}
+  .shift-col.before li::before{content:"×";position:absolute;left:0;color:var(--rust);font-weight:600;}
+  .shift-col.after li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:600;}
+  .shift-arrow{
+    font-family:'Prata',serif;
+    font-size:28px;
+    color:var(--terracotta);
+  }
+  @media (max-width:760px){
+    .shift-grid{grid-template-columns:1fr;}
+    .shift-arrow{transform:rotate(90deg);justify-self:center;}
+  }
+
+  .modules{background:var(--cream);}
+  .module{
+    padding:0;
+    border-bottom:1px solid rgba(66,34,19,0.1);
+    transition:background .2s ease;
+  }
+  .module:hover{background:rgba(255,255,255,0.35);}
+  .module:last-child{border-bottom:none;}
+  .module summary{
+    list-style:none;
+    cursor:pointer;
+    display:grid;
+    grid-template-columns:56px 1fr 28px;
+    align-items:center;
+    gap:20px;
+    padding:26px 4px;
+  }
+  .module summary::-webkit-details-marker{display:none;}
+  .module-num{
+    font-family:'Prata',serif;
+    font-size:30px;
+    color:var(--red);
+    opacity:0.85;
+  }
+  .module summary h3{font-size:19px;margin:0;}
+  .module-toggle{
+    font-family:'Poppins',sans-serif;
+    font-size:22px;
+    font-weight:300;
+    color:var(--terracotta);
+    transition:transform .2s ease;
+    text-align:center;
+  }
+  .module[open] .module-toggle{transform:rotate(45deg);}
+  .module-body{
+    padding:0 4px 30px 76px;
+    animation:openFade .35s ease;
+  }
+  @keyframes openFade{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+  .module ul{
+    list-style:none;
+    color:var(--ink);
+    opacity:0.85;
+    font-size:14.5px;
+  }
+  .module li{position:relative;padding-left:16px;margin-bottom:6px;}
+  .module li::before{
+    content:"—";
+    position:absolute;left:0;color:var(--terracotta);
+  }
+
+  .receives{background:var(--white);padding-top:80px;padding-bottom:80px;}
+  .receives-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    text-align:center;
+  }
+  .receive-card{
+    padding:24px 14px;
+    border-radius:4px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .receive-card:hover{transform:translateY(-6px);box-shadow:0 14px 26px rgba(66,34,19,0.12);}
+  .receive-card .icon{font-size:24px;margin-bottom:12px;display:block;}
+  .receive-card h3{font-size:15.5px;line-height:1.35;}
+  @media (max-width:760px){.receives-grid{grid-template-columns:1fr 1fr;}}
+
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  [data-reveal].is-visible{opacity:1;transform:translateY(0);}
+  [data-stagger] > *{opacity:0;transform:translateY(16px);transition:opacity .55s ease, transform .55s ease;}
+  [data-stagger].is-visible > *{opacity:1;transform:translateY(0);}
+  [data-stagger].is-visible > *:nth-child(1){transition-delay:.05s;}
+  [data-stagger].is-visible > *:nth-child(2){transition-delay:.15s;}
+  [data-stagger].is-visible > *:nth-child(3){transition-delay:.25s;}
+  [data-stagger].is-visible > *:nth-child(4){transition-delay:.35s;}
+  [data-stagger].is-visible > *:nth-child(5){transition-delay:.45s;}
+  [data-stagger].is-visible > *:nth-child(6){transition-delay:.55s;}
+
+  .bonus{background:var(--terracotta);padding:110px 0;}
+  .bonus-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:36px;
+    margin-top:8px;
+  }
+  .bonus-card{
+    background:var(--white);
+    border:1px solid rgba(66,34,19,0.15);
+    padding:38px 32px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .bonus-card:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(0,0,0,0.18);}
+  .bonus .section-title{color:var(--cream);}
+  .bonus-tag{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--red);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  .bonus-card h3{font-size:19px;margin-bottom:12px;}
+  .bonus-card p{font-size:14.5px;opacity:0.85;}
+  @media (max-width:720px){.bonus-grid{grid-template-columns:1fr;}}
+
+  .fit{background:var(--white);}
+  .fit-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .fit-card{
+    padding:30px 26px;
+    background:var(--wash);
+    border-radius:4px;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .fit-card:hover{transform:translateY(-6px);box-shadow:0 14px 26px rgba(66,34,19,0.12);background:var(--white);}
+  .fit-card h3{font-size:16.5px;margin-bottom:10px;}
+  .fit-card p{font-size:13.5px;opacity:0.8;margin:0;}
+  .fit-note{
+    text-align:center;
+    margin-top:36px;
+    font-size:13.5px;
+    color:var(--rust);
+    opacity:0.85;
+  }
+  @media (max-width:760px){.fit-grid{grid-template-columns:1fr;}}
+
+  /* ---------- FAQ ---------- */
+  .faq{background:var(--wash);}
+  .faq-item{
+    background:var(--white);
+    border-radius:4px;
+    margin-bottom:14px;
+    overflow:hidden;
+  }
+  .faq-item summary{
+    list-style:none;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:22px 26px;
+    font-size:15px;
+    font-weight:500;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item .faq-toggle{
+    font-size:20px;color:var(--terracotta);flex-shrink:0;
+    transition:transform .2s ease;
+  }
+  .faq-item[open] .faq-toggle{transform:rotate(45deg);}
+  .faq-item .faq-body{
+    padding:0 26px 24px;
+    font-size:14px;
+    opacity:0.85;
+    animation:openFade .35s ease;
+  }
+
+  .offer{
+    text-align:center;
+    background:var(--ink);
+    color:var(--cream);
+    padding-bottom:100px;
+    position:relative;
+    overflow:hidden;
+  }
+  .offer::before{
+    content:"";
+    position:absolute;
+    width:500px;height:500px;
+    background:var(--red);
+    opacity:0.18;
+    filter:blur(90px);
+    border-radius:50%;
+    top:-200px;left:50%;
+    transform:translateX(-50%);
+    pointer-events:none;
+  }
+  .offer h2{color:var(--cream);max-width:620px;margin:0 auto 18px;padding:0 8px;position:relative;}
+  .offer .divider{background:var(--terracotta);}
+  .offer p.lead{max-width:520px;margin:0 auto 40px;opacity:0.85;font-size:16px;padding:0 8px;position:relative;}
+  .price-box{
+    display:inline-block;
+    border:1px solid rgba(225,213,202,0.35);
+    padding:44px 56px;
+    margin-bottom:8px;
+    position:relative;
+    background:rgba(255,253,251,0.03);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .price-box:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.35);}
+  .price-box .includes{
+    text-align:left;
+    list-style:none;
+    font-size:14.5px;
+    margin:0 0 32px;
+    opacity:0.9;
+  }
+  .price-box .includes li{padding-left:20px;position:relative;margin-bottom:10px;}
+  .price-box .includes li::before{content:"—";position:absolute;left:0;color:var(--terracotta);}
+  .price-tagline{
+    font-family:'Prata',serif;
+    font-size:19px;
+    margin-bottom:28px;
+    max-width:320px;
+  }
+
+  .closing{text-align:center;background:var(--wash);padding-top:110px;}
+  .closing .script{font-size:clamp(36px,6.2vw,54px);margin-bottom:16px;padding:0 12px;}
+  .closing p{max-width:520px;margin:0 auto 40px;font-size:16px;padding:0 8px;}
+
+  footer{
+    text-align:center;
+    padding:44px 0 100px;
+    font-size:12.5px;
+    color:var(--rust);
+    opacity:0.7;
+    background:var(--wash);
+  }
+
+  /* ---------- Mobile fixed CTA ---------- */
+  .mobile-cta{
+    display:none;
+    position:fixed;bottom:0;left:0;right:0;
+    background:var(--ink);
+    padding:14px 20px;
+    z-index:998;
+    box-shadow:0 -8px 24px rgba(0,0,0,0.25);
+  }
+  .mobile-cta .cta{display:block;width:100%;text-align:center;padding:15px;}
+  @media (max-width:640px){
+    .mobile-cta{display:block;}
+    body{padding-bottom:78px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="stickybar" id="stickybar">
+  <span>Paciente que Paga · Minicurso</span>
+  <a href="#oferta" class="cta">Quero acessar</a>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Minicurso · Paciente que Paga</div>
+    <h1>
+      O passo a passo pra transformar sua competência clínica em <span class="hl">uma oferta clara</span>,
+      <span class="hl">um perfil que gera confiança</span> e <span class="hl">uma venda sem insegurança</span>.
+    </h1>
+    <a href="#oferta" class="cta">Quero fazer parte</a>
+    <span class="cta-note">Acesso por 1 ano · Conteúdo gravado, no seu ritmo</span>
+    <div class="hero-badges">
+      <span class="hero-badge"><span class="dot"></span>4 módulos práticos</span>
+      <span class="hero-badge"><span class="dot"></span>2 bônus inclusos</span>
+      <span class="hero-badge"><span class="dot"></span>No seu ritmo</span>
+    </div>
+  </div>
+</section>
+
+<section class="receives" data-reveal>
+  <div class="wrap">
+    <div class="receives-grid" data-stagger>
+      <div class="receive-card"><span class="icon">▶</span><h3>Aulas estratégicas gravadas</h3></div>
+      <div class="receive-card"><span class="icon">✎</span><h3>Script de quebra de objeção</h3></div>
+      <div class="receive-card"><span class="icon">✓</span><h3>Checklist de perfil profissional</h3></div>
+      <div class="receive-card"><span class="icon">⏳</span><h3>Acesso por 1 ano</h3></div>
+    </div>
+  </div>
+</section>
+
+<section class="pain" data-reveal>
+  <div class="wrap">
+    <p class="pain-lead">
+      Você atende. Produz conteúdo. Já investiu em curso, em mentoria, em estudo.
+      Faz muita coisa pela sua clínica — e, mesmo assim, sente que deveria estar mais à frente.
+    </p>
+    <div class="thoughts" data-stagger>
+      <div class="thought">Será que estou deixando passar algo óbvio?</div>
+      <div class="thought">Por que outras psicólogas parecem crescer de forma mais natural que eu?</div>
+      <div class="thought">Quanto tempo ainda vou levar pra chegar onde eu imaginei?</div>
+    </div>
+  </div>
+</section>
+
+<section class="bridge" data-reveal>
+  <div class="wrap">
+    <div class="divider"></div>
+    <h2 class="section-title">O problema raramente é esforço. É estrutura.</h2>
+    <p>
+      Você já tentou produzir mais, estudar mais, ajustar a comunicação. E continua com a sensação de que
+      falta uma peça. Na maioria das vezes essa peça não é dedicação — é a <strong>falta de estrutura entre
+      o que você entrega e o que você cobra por isso.</strong> Esse minicurso fecha exatamente esse intervalo,
+      em quatro passos, na ordem em que eles precisam acontecer.
+    </p>
+  </div>
+</section>
+
+<section class="shift" data-reveal>
+  <div class="wrap">
+    <h2 class="section-title">O que muda quando você estrutura</h2>
+    <div class="shift-grid">
+      <div class="shift-col before">
+        <h3>Hoje</h3>
+        <ul>
+          <li>Conteúdo constante, retorno incerto</li>
+          <li>Insegurança na hora de falar de preço</li>
+          <li>Perfil que não reflete sua competência</li>
+          <li>Objeções que travam o fechamento</li>
+        </ul>
+      </div>
+      <div class="shift-arrow">→</div>
+      <div class="shift-col after">
+        <h3>Depois do minicurso</h3>
+        <ul>
+          <li>Oferta clara, com valor percebido</li>
+          <li>Segurança pra conduzir a venda</li>
+          <li>Perfil que gera confiança antes do contato</li>
+          <li>Objeções previstas e quebradas na prática</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="modules" data-reveal>
+  <div class="wrap">
+    <h2 class="section-title">O que você vai estruturar</h2>
+
+    <details class="module" open>
+      <summary>
+        <span class="module-num">01</span>
+        <h3>Como estruturar seu acompanhamento</h3>
+        <span class="module-toggle">+</span>
+      </summary>
+      <div class="module-body">
+        <ul>
+          <li>Persona definida e promessa clara do que você entrega</li>
+          <li>Jornada da paciente e construção de pilares</li>
+          <li>Precificação e como gerar valor percebido</li>
+          <li>Como apresentar seu acompanhamento na hora da venda</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>
+        <span class="module-num">02</span>
+        <h3>Perfil profissional que passa confiança</h3>
+        <span class="module-toggle">+</span>
+      </summary>
+      <div class="module-body">
+        <ul>
+          <li>A primeira impressão — com a explicação neurocientífica por trás</li>
+          <li>Nicho, bio, destaques e posts fixados</li>
+          <li>Identidade visual e os erros mais comuns em perfis de psicólogas</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>
+        <span class="module-num">03</span>
+        <h3>Conteúdo que atrai quem paga mais</h3>
+        <span class="module-toggle">+</span>
+      </summary>
+      <div class="module-body">
+        <ul>
+          <li>Conteúdo de autoridade, conexão e venda — e o melhor formato pra cada um</li>
+          <li>Estrutura de carrossel e o problema do conteúdo só reflexivo</li>
+          <li>Como o conteúdo influencia pedido de desconto — e como evitar isso</li>
+          <li>Rotina de stories e cronograma de conteúdo</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>
+        <span class="module-num">04</span>
+        <h3>Funil de vendas e quebra de objeções</h3>
+        <span class="module-toggle">+</span>
+      </summary>
+      <div class="module-body">
+        <ul>
+          <li>Crenças de venda e comportamento na hora de vender</li>
+          <li>Meios de venda e funil de conteúdo</li>
+          <li>Como descobrir a verdadeira objeção — e quebrar as principais na prática</li>
+          <li>Como obter o compromisso da paciente</li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="mid-cta">
+      <a href="#oferta" class="cta">Garantir meu acesso</a>
+    </div>
+  </div>
+</section>
+
+<section class="bonus" data-reveal>
+  <div class="wrap">
+    <h2 class="section-title">O que acompanha as aulas</h2>
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <span class="bonus-tag">Bônus 1</span>
+        <h3>Script de quebra de objeção</h3>
+        <p>As frases prontas pra usar no mesmo dia — pra responder "vou pensar", "está caro" e "deixa eu ver com alguém" sem se explicar demais e sem perder o fechamento.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-tag">Bônus 2</span>
+        <h3>Checklist de perfil profissional</h3>
+        <p>Revisão prática de bio, destaques, posts fixados e identidade visual — com os erros mais comuns que aparecem em perfis de psicólogas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fit" data-reveal>
+  <div class="wrap">
+    <h2 class="section-title">Pra quem é</h2>
+    <div class="fit-grid" data-stagger>
+      <div class="fit-card">
+        <h3>Produz conteúdo, mas não vê retorno</h3>
+        <p>Está cansada de aparecer com frequência e ainda ver a agenda longe do que gostaria.</p>
+      </div>
+      <div class="fit-card">
+        <h3>Trava na hora de vender</h3>
+        <p>Sente dificuldade em conduzir a conversa até o fechamento sem parecer insegura ou insistente.</p>
+      </div>
+      <div class="fit-card">
+        <h3>Sente que falta estrutura</h3>
+        <p>Já tentou de tudo — curso, mentoria, ajuste de conteúdo — e sabe que o que falta não é esforço.</p>
+      </div>
+      <div class="fit-card">
+        <h3>Quer profissionalizar sua comunicação</h3>
+        <p>Quer que quem chega até você já perceba o valor da sessão antes de perguntar o preço.</p>
+      </div>
+      <div class="fit-card">
+        <h3>Já atende e já produz conteúdo</h3>
+        <p>Não está começando do zero — só precisa organizar o que já existe em você.</p>
+      </div>
+      <div class="fit-card">
+        <h3>Busca método, não fórmula mágica</h3>
+        <p>Quer clareza sobre o que está travando o crescimento, não mais uma dose de motivação.</p>
+      </div>
+    </div>
+    <p class="fit-note">Não é pra quem busca fórmula pronta sem aplicar nada, ou quer resultado sem organizar a própria oferta antes.</p>
+  </div>
+</section>
+
+<section class="faq" data-reveal>
+  <div class="wrap">
+    <h2 class="section-title">Perguntas frequentes</h2>
+
+    <details class="faq-item" open>
+      <summary>Por quanto tempo tenho acesso ao conteúdo?<span class="faq-toggle">+</span></summary>
+      <div class="faq-body">Você tem acesso por 1 ano, com conteúdo gravado — pode assistir e revisar no seu ritmo, quantas vezes quiser dentro desse período.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Preciso já ter clínica formada pra fazer o minicurso?<span class="faq-toggle">+</span></summary>
+      <div class="faq-body">Ele é pensado pra quem já atende e já produz conteúdo, mas ainda sente que falta estrutura entre o que entrega e o que cobra por isso. Não é um curso de primeiros passos na profissão.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>O conteúdo é ao vivo ou gravado?<span class="faq-toggle">+</span></summary>
+      <div class="faq-body">Todas as aulas são gravadas, com acesso imediato após a confirmação do pagamento — você assiste no horário que fizer sentido pra sua rotina.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Como recebo os bônus?<span class="faq-toggle">+</span></summary>
+      <div class="faq-body">O script de quebra de objeção e o checklist de perfil profissional ficam disponíveis junto com as aulas, na mesma plataforma de acesso.</div>
+    </details>
+  </div>
+</section>
+
+<section class="offer" id="oferta" data-reveal>
+  <div class="wrap">
+    <div class="divider"></div>
+    <h2>Estruture sua oferta, seu perfil e sua venda</h2>
+    <p class="lead">Tudo o que você precisa pra parar de trabalhar tanto por tão pouco, no seu ritmo.</p>
+    <div class="price-box">
+      <div class="price-tagline">Sua oferta, seu perfil e sua venda — estruturados de vez.</div>
+      <ul class="includes">
+        <li>Aulas gravadas — acesso imediato</li>
+        <li>Bônus: script de quebra de objeção</li>
+        <li>Bônus: checklist de perfil profissional</li>
+        <li>Acesso por 1 ano · pagamento único</li>
+      </ul>
+      <a href="https://pay.kiwify.com.br/U4nnSGo" target="_blank" rel="noopener" class="cta">Quero acessar agora</a>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <span class="script">paciente que paga</span>
+    <p>Sua clínica já reflete boa parte do que você construiu. Esse minicurso existe pra fechar o resto.</p>
+    <a href="https://pay.kiwify.com.br/U4nnSGo" target="_blank" rel="noopener" class="cta">Começar agora</a>
+  </div>
+</section>
+
+<footer>RLA Psicologia — Paciente que Paga</footer>
+
+<div class="mobile-cta">
+  <a href="#oferta" class="cta">Quero fazer parte</a>
+</div>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduceMotion) {
+    const revealEls = document.querySelectorAll('[data-reveal], [data-stagger]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    document.querySelectorAll('[data-reveal], [data-stagger]').forEach((el) => el.classList.add('is-visible'));
+  }
+
+  const stickybar = document.getElementById('stickybar');
+  const heroEl = document.querySelector('.hero');
+  const stickyObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      stickybar.classList.toggle('show', !entry.isIntersecting);
+    });
+  }, { threshold: 0 });
+  stickyObserver.observe(heroEl);
+
+  document.querySelectorAll('.module').forEach((mod) => {
+    mod.addEventListener('toggle', () => {
+      if (mod.open) {
+        document.querySelectorAll('.module').forEach((other) => {
+          if (other !== mod) other.open = false;
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
